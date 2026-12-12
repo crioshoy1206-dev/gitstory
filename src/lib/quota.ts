@@ -1,5 +1,6 @@
 // 하루 AI 토큰 한도. 사용량은 서버만 쓴다(Firestore 규칙에서 클라이언트 쓰기 금지).
-//   users/{uid}                 { credits, plan }   충전 잔액(하루 한도를 다 쓰면 여기서 차감), 요금제 "free"|"pro"
+//   users/{uid}                 { credits, plan, email }   충전 잔액(하루 한도를 다 쓰면 여기서 차감), 요금제 "free"|"pro"
+//                               (credits는 관리자가 /admin 페이지(/api/admin/credits)에서 지급한다. 지급 기록은 users/{uid}/grants)
 //                               (요금제는 /api/plan에서 관리자 키로 바꾼다. 실제 결제는 아직 없음)
 //   users/{uid}/usage/{날짜}     { tokens }    그날(한국 시간) 쓴 토큰
 import "server-only";

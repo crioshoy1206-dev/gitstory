@@ -2789,7 +2789,7 @@ function planOpen(refresh=false){
         ${card('free','무료','0원','',['AI 분석·원고 읽기·물어보기 (Gemini)',`하루 AI 토큰 <b>${L.free.toLocaleString()}</b>`,'매일 한국 시간 자정에 다시 채워져요'])}
         ${card('pro','Pro','결제 준비 중',' · 지금은 관리자 키로',['더 꼼꼼한 AI 분석 (Claude Sonnet)','사건을 <b>깊게 분석</b> (Claude Opus)',`하루 AI 토큰 <b>${L.pro.toLocaleString()}</b>`])}
       </div>
-      ${u?.admin?`<p class="caption" style="margin:0">관리자 계정은 요금제와 상관없이 모든 모델을 쓸 수 있어요.</p>`:''}
+      ${u?.admin?`<p class="caption" style="margin:0">관리자 계정은 요금제와 상관없이 모든 모델을 쓸 수 있어요. <a href="/admin">토큰 지급하기</a></p>`:''}
       ${cur==='pro'
         ? `<div class="plan-act"><p class="caption" style="margin:0">Pro를 쓰고 있어요. 무료로 돌아가면 다시 Pro로 바꿀 때 관리자 키가 필요해요.</p><button class="btn btn-sm" type="button" id="plan-down">무료로 돌아가기</button></div>`
         : `<form class="plan-act" id="plan-form" autocomplete="off"><label for="plan-key"><b>관리자 키로 Pro 켜기</b></label>
@@ -2806,7 +2806,7 @@ function planOpen(refresh=false){
   $('#ask-no').onclick=done;
   box.onclick=ev=>{ if(ev.target===box) done(); };
   box.onkeydown=ev=>{ if(ev.key==='Escape'){ ev.stopPropagation(); done(); }
-    if(ev.key==='Tab'){ const f=[...box.querySelectorAll('input,button')].filter(x=>!x.disabled), a=f[0], z=f[f.length-1];
+    if(ev.key==='Tab'){ const f=[...box.querySelectorAll('input,button,a[href]')].filter(x=>!x.disabled), a=f[0], z=f[f.length-1];
       if(ev.shiftKey && document.activeElement===a){ ev.preventDefault(); z.focus(); } else if(!ev.shiftKey && document.activeElement===z){ ev.preventDefault(); a.focus(); } } };
   const form=$('#plan-form');
   if(form){
