@@ -1,0 +1,1224 @@
+{
+  "meta": {
+    "id": "world_wolha",
+    "title": "월하궁 (예시)",
+    "description": "가상 왕국 청연국의 궁중 암투. 병약한 왕, 외척 서씨 가문, 죽은 줄 알았던 폐세자의 비밀결사가 얽혀 있다. 사건을 넣기 전 첫 설정 상태.",
+    "created_at": "2026-12-12T12:00:00Z"
+  },
+  "head": "a0c1d00",
+  "state": {
+    "background": [
+      {
+        "id": "bg_palace",
+        "category": "지리",
+        "title": "월하궁",
+        "content": "청연국의 정궁. 왕이 정사를 보는 외전(인정전)과 왕실 여인들이 사는 내전으로 나뉜다. 내전 출입은 내관과 궁녀만 가능하고, 금위영이 궁문을 지킨다.",
+        "introduced_in": null
+      },
+      {
+        "id": "bg_star_reading",
+        "category": "마법",
+        "title": "별의 계시",
+        "content": "천문원 관상감 가운데 극소수만 별빛에서 앞일을 읽는다. 계시는 늘 비유로만 나오고, 읽을 때마다 읽는 이의 시력이 조금씩 꺼진다. 계시를 왕에게 숨기면 대역죄다.",
+        "introduced_in": null
+      },
+      {
+        "id": "bg_deposed_prince",
+        "category": "역사",
+        "title": "폐세자 사건",
+        "content": "20년 전 세자 이윤이 역모 고변으로 폐위되어 사약을 받았다고 알려져 있다. 고변을 올린 것은 서씨 가문이었고, 그 공으로 서씨가 조정을 장악했다. 선왕은 이후 둘째 아들 이현(지금의 왕)을 세자로 세웠다.",
+        "introduced_in": null
+      },
+      {
+        "id": "bg_inner_law",
+        "category": "제도",
+        "title": "내명부 법도",
+        "content": "중전이 내명부의 수장이고, 후궁은 빈·귀인 순으로 품계가 나뉜다. 후궁은 궁 밖과 사사로이 서신을 주고받을 수 없고, 어기면 폐서인된다. 왕자를 낳은 후궁은 품계가 오른다.",
+        "introduced_in": null
+      },
+      {
+        "id": "bg_bukwon_tribute",
+        "category": "외교",
+        "title": "북원과의 조공",
+        "content": "북쪽 초원의 기마 제국 북원은 청연국에서 해마다 비단과 곡식을 조공으로 받는다. 국경 교역은 조정의 허가가 있어야 하고, 몰래 하면 매국죄다.",
+        "introduced_in": null
+      },
+      {
+        "id": "bg_black_lotus",
+        "category": "상징",
+        "title": "흑련 문양",
+        "content": "검은 연꽃 문양은 흑련회의 표식이다. 폐세자를 따르던 이들이 쓰기 시작했다. 이 문양을 지닌 것만으로 역모로 다스려 삼족을 멸한다.",
+        "introduced_in": null
+      }
+    ],
+    "groups": [
+      {
+        "id": "grp_royal",
+        "name": "왕실",
+        "kind": "organization",
+        "parent": null,
+        "traits": [
+          {
+            "key": "legitimacy",
+            "label": "정통성 수호",
+            "value": 0.8
+          },
+          {
+            "key": "fragile",
+            "label": "권위 약화",
+            "value": 0.6
+          }
+        ],
+        "situation": {
+          "current": "병약한 젊은 왕 아래 실권은 대비와 외척에게 넘어가 있다.",
+          "status": "약화",
+          "history": []
+        }
+      },
+      {
+        "id": "grp_inner",
+        "name": "내명부",
+        "kind": "organization",
+        "parent": "grp_royal",
+        "parent_bond": 0.6,
+        "traits": [
+          {
+            "key": "hierarchy",
+            "label": "품계 질서",
+            "value": 0.85
+          },
+          {
+            "key": "jealousy",
+            "label": "총애 다툼",
+            "value": 0.75
+          }
+        ],
+        "situation": {
+          "current": "중전 서화와 왕의 총애를 받는 연비가 맞서고 있다.",
+          "status": "긴장",
+          "history": []
+        }
+      },
+      {
+        "id": "grp_guard",
+        "name": "금위영",
+        "kind": "organization",
+        "parent": "grp_royal",
+        "parent_bond": 0.8,
+        "traits": [
+          {
+            "key": "loyalty",
+            "label": "왕실 충성",
+            "value": 0.9
+          },
+          {
+            "key": "discipline",
+            "label": "규율",
+            "value": 0.8
+          }
+        ],
+        "situation": {
+          "current": "궁궐 경비를 맡는 왕의 직속 군. 서씨 가문의 간섭을 받지 않는 몇 안 되는 무력이다.",
+          "status": "활동중",
+          "history": []
+        }
+      },
+      {
+        "id": "grp_court",
+        "name": "조정",
+        "kind": "organization",
+        "parent": null,
+        "traits": [
+          {
+            "key": "factional",
+            "label": "당파성",
+            "value": 0.8
+          },
+          {
+            "key": "precedent",
+            "label": "전례 중시",
+            "value": 0.7
+          }
+        ],
+        "situation": {
+          "current": "영의정 서무경의 외척파가 다수, 좌의정 한정우의 청류파가 소수로 맞선다.",
+          "status": "외척 우세",
+          "history": []
+        }
+      },
+      {
+        "id": "grp_seo",
+        "name": "서씨 가문",
+        "kind": "organization",
+        "parent": "grp_court",
+        "parent_bond": 0.7,
+        "traits": [
+          {
+            "key": "power_hunger",
+            "label": "권력욕",
+            "value": 0.9
+          },
+          {
+            "key": "clan_first",
+            "label": "가문 우선",
+            "value": 0.85
+          },
+          {
+            "key": "fear_exposure",
+            "label": "과거 발각 두려움",
+            "value": 0.6,
+            "note": "폐세자 고변 조작"
+          }
+        ],
+        "situation": {
+          "current": "대비와 영의정을 낸 외척 가문. 중전까지 배출해 권세가 절정이다.",
+          "status": "권세 절정",
+          "history": []
+        }
+      },
+      {
+        "id": "grp_cheonmun",
+        "name": "천문원",
+        "kind": "organization",
+        "parent": "grp_court",
+        "parent_bond": 0.5,
+        "traits": [
+          {
+            "key": "truth",
+            "label": "계시의 진실성",
+            "value": 0.8
+          },
+          {
+            "key": "timid",
+            "label": "권력 앞 위축",
+            "value": 0.6
+          }
+        ],
+        "situation": {
+          "current": "별의 계시를 왕에게 올리는 관청. 인사는 서씨 가문이 쥐고 있다.",
+          "status": "위축",
+          "history": []
+        }
+      },
+      {
+        "id": "grp_heukryeon",
+        "name": "흑련회",
+        "kind": "faction",
+        "parent": null,
+        "traits": [
+          {
+            "key": "secrecy",
+            "label": "은밀함",
+            "value": 0.95
+          },
+          {
+            "key": "restoration",
+            "label": "폐세자 복위",
+            "value": 0.9
+          },
+          {
+            "key": "vendetta",
+            "label": "서씨 복수",
+            "value": 0.85,
+            "target": "grp_seo"
+          }
+        ],
+        "situation": {
+          "current": "폐세자를 따르던 자들의 비밀결사. 궁 안팎에 숨어 서씨 가문을 무너뜨릴 때를 기다린다.",
+          "status": "잠복",
+          "history": []
+        }
+      },
+      {
+        "id": "grp_heuk_cell",
+        "name": "월궁 잠입조",
+        "kind": "faction",
+        "parent": "grp_heukryeon",
+        "parent_bond": 0.9,
+        "traits": [
+          {
+            "key": "secrecy",
+            "label": "은밀함",
+            "value": 0.9
+          },
+          {
+            "key": "risk",
+            "label": "발각 위험",
+            "value": 0.7
+          }
+        ],
+        "situation": {
+          "current": "내전 깊숙이 들어간 흑련회의 손발. 연비와 궁녀 소월로 이루어져 있다.",
+          "status": "잠복",
+          "history": []
+        }
+      },
+      {
+        "id": "grp_bukwon",
+        "name": "북원",
+        "kind": "nation",
+        "parent": null,
+        "traits": [
+          {
+            "key": "expansion",
+            "label": "팽창 야심",
+            "value": 0.85
+          },
+          {
+            "key": "pragmatic",
+            "label": "실리 추구",
+            "value": 0.7
+          },
+          {
+            "key": "contempt",
+            "label": "청연국 경시",
+            "value": 0.6,
+            "target": "grp_royal"
+          }
+        ],
+        "situation": {
+          "current": "조공을 받는 북방 기마 제국. 청연국 조정의 분열을 지켜보고 있다.",
+          "status": "관망",
+          "history": []
+        }
+      }
+    ],
+    "characters": [
+      {
+        "id": "chr_king",
+        "name": "이현",
+        "memberships": [
+          {
+            "group": "grp_royal",
+            "role": "왕",
+            "bond": 0.9
+          }
+        ],
+        "traits": [
+          {
+            "key": "frail",
+            "label": "병약함",
+            "value": 0.8
+          },
+          {
+            "key": "suspicion",
+            "label": "의심",
+            "value": 0.6
+          },
+          {
+            "key": "will_rule",
+            "label": "친정 의지",
+            "value": 0.7
+          },
+          {
+            "key": "favor_yeon",
+            "label": "연비 총애",
+            "value": 0.7,
+            "target": "chr_yeon"
+          }
+        ],
+        "situation": {
+          "current": "스물두 살의 왕. 원인 모를 병으로 자주 몸져눕고, 대비의 수렴청정에서 벗어나고 싶어 한다.",
+          "status": "병중",
+          "history": []
+        },
+        "aliases": [
+          "전하",
+          "주상"
+        ],
+        "knowledge": [
+          {
+            "id": "fact_prophecy",
+            "text": "천문원 계시: '두 개의 달이 뜨는 밤, 왕좌의 주인이 바뀐다.'",
+            "how": "전해 들음",
+            "secret": true,
+            "since": "a0c1d00"
+          }
+        ]
+      },
+      {
+        "id": "chr_dowager",
+        "name": "대비 서씨",
+        "memberships": [
+          {
+            "group": "grp_royal",
+            "role": "대비, 수렴청정",
+            "bond": 0.85
+          },
+          {
+            "group": "grp_seo",
+            "bond": 0.8
+          }
+        ],
+        "traits": [
+          {
+            "key": "control",
+            "label": "권력 장악욕",
+            "value": 0.9
+          },
+          {
+            "key": "clan_first",
+            "label": "가문 우선",
+            "value": 0.8
+          },
+          {
+            "key": "mother_love",
+            "label": "아들에 대한 정",
+            "value": 0.5,
+            "target": "chr_king"
+          }
+        ],
+        "situation": {
+          "current": "왕의 친어머니. 왕이 아프다는 이유로 수렴청정을 이어 가며 조정을 오라비 서무경과 함께 움직인다.",
+          "status": "섭정",
+          "history": []
+        },
+        "aliases": [
+          "대비마마"
+        ],
+        "knowledge": [
+          {
+            "id": "fact_prophecy",
+            "text": "천문원 계시: '두 개의 달이 뜨는 밤, 왕좌의 주인이 바뀐다.'",
+            "how": "전해 들음",
+            "secret": true,
+            "since": "a0c1d00"
+          },
+          {
+            "id": "fact_framed",
+            "text": "20년 전 폐세자의 역모 고변은 서씨 가문이 꾸민 것이다.",
+            "how": "당사자",
+            "secret": true,
+            "since": "a0c1d00"
+          }
+        ]
+      },
+      {
+        "id": "chr_mugyeong",
+        "name": "서무경",
+        "memberships": [
+          {
+            "group": "grp_court",
+            "role": "영의정",
+            "bond": 0.8
+          },
+          {
+            "group": "grp_seo",
+            "role": "가주",
+            "bond": 1.0
+          }
+        ],
+        "traits": [
+          {
+            "key": "ambition",
+            "label": "야망",
+            "value": 0.95
+          },
+          {
+            "key": "ruthless",
+            "label": "냉혹함",
+            "value": 0.8
+          },
+          {
+            "key": "pragmatic",
+            "label": "실리 계산",
+            "value": 0.75
+          }
+        ],
+        "situation": {
+          "current": "대비의 오라비이자 영의정. 왕의 병을 핑계로 정사를 틀어쥐고 있다.",
+          "status": "권세 절정",
+          "history": []
+        },
+        "aliases": [
+          "영상 대감"
+        ],
+        "knowledge": [
+          {
+            "id": "fact_poison",
+            "text": "왕의 병은 병이 아니라, 서씨 가문이 김상선을 시켜 수라에 조금씩 섞는 독 때문이다.",
+            "how": "당사자",
+            "secret": true,
+            "since": "a0c1d00"
+          },
+          {
+            "id": "fact_pact",
+            "text": "영의정 서무경은 북원과 몰래 국경 교역 밀약을 맺고 대가로 금을 받는다.",
+            "how": "당사자",
+            "secret": true,
+            "since": "a0c1d00"
+          },
+          {
+            "id": "fact_framed",
+            "text": "20년 전 폐세자의 역모 고변은 서씨 가문이 꾸민 것이다.",
+            "how": "당사자",
+            "secret": true,
+            "since": "a0c1d00"
+          }
+        ]
+      },
+      {
+        "id": "chr_hwa",
+        "name": "중전 서화",
+        "memberships": [
+          {
+            "group": "grp_inner",
+            "role": "중전",
+            "bond": 0.7
+          },
+          {
+            "group": "grp_seo",
+            "bond": 0.5
+          }
+        ],
+        "traits": [
+          {
+            "key": "pride",
+            "label": "자존심",
+            "value": 0.8
+          },
+          {
+            "key": "love_king",
+            "label": "왕에 대한 연정",
+            "value": 0.7,
+            "target": "chr_king"
+          },
+          {
+            "key": "doubt_clan",
+            "label": "가문에 대한 회의",
+            "value": 0.5,
+            "target": "grp_seo"
+          }
+        ],
+        "situation": {
+          "current": "서무경의 딸. 가문이 정한 혼인이지만 왕을 진심으로 연모한다. 왕의 마음이 연비에게 가 있어 괴롭다.",
+          "status": "활동중",
+          "history": []
+        },
+        "aliases": [
+          "중전마마"
+        ]
+      },
+      {
+        "id": "chr_yeon",
+        "name": "연비",
+        "memberships": [
+          {
+            "group": "grp_inner",
+            "role": "후궁(빈)",
+            "bond": 0.3
+          },
+          {
+            "group": "grp_heuk_cell",
+            "role": "잠입조 우두머리",
+            "bond": 0.8
+          }
+        ],
+        "traits": [
+          {
+            "key": "revenge",
+            "label": "서씨 복수심",
+            "value": 0.9,
+            "target": "grp_seo"
+          },
+          {
+            "key": "composure",
+            "label": "침착함",
+            "value": 0.85
+          },
+          {
+            "key": "waver_king",
+            "label": "왕에 대한 흔들림",
+            "value": 0.6,
+            "target": "chr_king"
+          }
+        ],
+        "situation": {
+          "current": "왕의 총애를 받는 후궁. 겉으로는 몰락한 양반가 출신으로 알려져 있다. 복수를 위해 들어왔지만 왕에게 마음이 흔들린다.",
+          "status": "활동중",
+          "history": []
+        },
+        "aliases": [
+          "이소연"
+        ],
+        "knowledge": [
+          {
+            "id": "fact_yeon_identity",
+            "text": "연비의 본명은 이소연. 폐세자 이윤의 딸이다.",
+            "how": "당사자",
+            "secret": true,
+            "since": "a0c1d00"
+          },
+          {
+            "id": "fact_baekho_alive",
+            "text": "폐세자 이윤은 죽지 않았고, 흑련회 수장 '백호'가 바로 그다.",
+            "how": "당사자",
+            "secret": true,
+            "since": "a0c1d00"
+          },
+          {
+            "id": "fact_framed",
+            "text": "20년 전 폐세자의 역모 고변은 서씨 가문이 꾸민 것이다.",
+            "how": "전해 들음",
+            "secret": true,
+            "since": "a0c1d00"
+          }
+        ]
+      },
+      {
+        "id": "chr_ryujin",
+        "name": "류진",
+        "memberships": [
+          {
+            "group": "grp_guard",
+            "role": "금위대장",
+            "bond": 0.9
+          },
+          {
+            "group": "grp_royal",
+            "bond": 0.6
+          }
+        ],
+        "traits": [
+          {
+            "key": "loyalty_king",
+            "label": "왕에 대한 충성",
+            "value": 0.95,
+            "target": "chr_king"
+          },
+          {
+            "key": "upright",
+            "label": "강직함",
+            "value": 0.8
+          },
+          {
+            "key": "rash",
+            "label": "성급함",
+            "value": 0.4
+          }
+        ],
+        "situation": {
+          "current": "왕의 죽마고우이자 금위대장. 궁 안에서 왕이 온전히 믿는 단 한 사람이다.",
+          "status": "활동중",
+          "history": []
+        }
+      },
+      {
+        "id": "chr_haseol",
+        "name": "하설",
+        "memberships": [
+          {
+            "group": "grp_cheonmun",
+            "role": "관상감",
+            "bond": 0.6
+          }
+        ],
+        "traits": [
+          {
+            "key": "truth",
+            "label": "진실 고수",
+            "value": 0.85
+          },
+          {
+            "key": "fear",
+            "label": "두려움",
+            "value": 0.5
+          },
+          {
+            "key": "pity_king",
+            "label": "왕에 대한 연민",
+            "value": 0.5,
+            "target": "chr_king"
+          }
+        ],
+        "situation": {
+          "current": "별빛을 읽을 수 있는 몇 안 되는 관상감. 계시를 읽을수록 눈이 흐려지고 있다.",
+          "status": "시력 저하",
+          "history": []
+        },
+        "knowledge": [
+          {
+            "id": "fact_prophecy",
+            "text": "천문원 계시: '두 개의 달이 뜨는 밤, 왕좌의 주인이 바뀐다.'",
+            "how": "당사자",
+            "secret": true,
+            "since": "a0c1d00"
+          }
+        ]
+      },
+      {
+        "id": "chr_baekho",
+        "name": "백호",
+        "memberships": [
+          {
+            "group": "grp_heukryeon",
+            "role": "수장",
+            "bond": 1.0
+          }
+        ],
+        "traits": [
+          {
+            "key": "vengeance",
+            "label": "서씨 복수",
+            "value": 0.95,
+            "target": "grp_seo"
+          },
+          {
+            "key": "legitimacy",
+            "label": "정통성 집착",
+            "value": 0.9
+          },
+          {
+            "key": "patience",
+            "label": "인내",
+            "value": 0.7
+          }
+        ],
+        "situation": {
+          "current": "흑련회를 이끄는 가면의 사내. 정체는 죽은 줄 알았던 폐세자 이윤이다.",
+          "status": "잠복",
+          "history": []
+        },
+        "aliases": [
+          "이윤",
+          "폐세자"
+        ],
+        "knowledge": [
+          {
+            "id": "fact_baekho_alive",
+            "text": "폐세자 이윤은 죽지 않았고, 흑련회 수장 '백호'가 바로 그다.",
+            "how": "당사자",
+            "secret": true,
+            "since": "a0c1d00"
+          },
+          {
+            "id": "fact_yeon_identity",
+            "text": "연비의 본명은 이소연. 폐세자 이윤의 딸이다.",
+            "how": "당사자",
+            "secret": true,
+            "since": "a0c1d00"
+          },
+          {
+            "id": "fact_framed",
+            "text": "20년 전 폐세자의 역모 고변은 서씨 가문이 꾸민 것이다.",
+            "how": "당사자",
+            "secret": true,
+            "since": "a0c1d00"
+          }
+        ]
+      },
+      {
+        "id": "chr_won",
+        "name": "원대군",
+        "memberships": [
+          {
+            "group": "grp_royal",
+            "role": "왕의 이복동생",
+            "bond": 0.5
+          }
+        ],
+        "traits": [
+          {
+            "key": "ambition",
+            "label": "야심",
+            "value": 0.8
+          },
+          {
+            "key": "resent_seo",
+            "label": "서씨 반감",
+            "value": 0.7,
+            "target": "grp_seo"
+          },
+          {
+            "key": "charm",
+            "label": "사교성",
+            "value": 0.6
+          }
+        ],
+        "situation": {
+          "current": "선왕과 후궁 사이에서 난 왕의 이복동생. 서씨 가문에 밀려 궁 밖으로 나가 지내지만 조정의 젊은 관리들과 가깝다.",
+          "status": "활동중",
+          "history": []
+        }
+      },
+      {
+        "id": "chr_kim",
+        "name": "김상선",
+        "memberships": [
+          {
+            "group": "grp_royal",
+            "role": "상선(내관 우두머리)",
+            "bond": 0.7
+          }
+        ],
+        "traits": [
+          {
+            "key": "survival",
+            "label": "자기 보신",
+            "value": 0.9
+          },
+          {
+            "key": "greed",
+            "label": "탐욕",
+            "value": 0.6
+          },
+          {
+            "key": "fear_mugyeong",
+            "label": "서무경에 대한 두려움",
+            "value": 0.7,
+            "target": "chr_mugyeong"
+          }
+        ],
+        "situation": {
+          "current": "왕을 가장 가까이서 모시는 내관. 실은 서무경의 눈과 손이다.",
+          "status": "활동중",
+          "history": []
+        },
+        "knowledge": [
+          {
+            "id": "fact_poison",
+            "text": "왕의 병은 병이 아니라, 서씨 가문이 김상선을 시켜 수라에 조금씩 섞는 독 때문이다.",
+            "how": "당사자",
+            "secret": true,
+            "since": "a0c1d00"
+          }
+        ]
+      },
+      {
+        "id": "chr_sowol",
+        "name": "소월",
+        "memberships": [
+          {
+            "group": "grp_inner",
+            "role": "궁녀",
+            "bond": 0.4
+          },
+          {
+            "group": "grp_heuk_cell",
+            "role": "연락책",
+            "bond": 0.9
+          }
+        ],
+        "traits": [
+          {
+            "key": "devotion",
+            "label": "연비에 대한 충성",
+            "value": 0.9,
+            "target": "chr_yeon"
+          },
+          {
+            "key": "fear",
+            "label": "두려움",
+            "value": 0.6
+          }
+        ],
+        "situation": {
+          "current": "연비의 몸종 궁녀. 궁 밖 흑련회와 연비 사이에서 서신을 나른다.",
+          "status": "활동중",
+          "history": []
+        },
+        "knowledge": [
+          {
+            "id": "fact_yeon_identity",
+            "text": "연비의 본명은 이소연. 폐세자 이윤의 딸이다.",
+            "how": "전해 들음",
+            "secret": true,
+            "since": "a0c1d00"
+          },
+          {
+            "id": "fact_baekho_alive",
+            "text": "폐세자 이윤은 죽지 않았고, 흑련회 수장 '백호'가 바로 그다.",
+            "how": "전해 들음",
+            "secret": true,
+            "since": "a0c1d00"
+          }
+        ]
+      },
+      {
+        "id": "chr_han",
+        "name": "한정우",
+        "memberships": [
+          {
+            "group": "grp_court",
+            "role": "좌의정",
+            "bond": 0.8
+          }
+        ],
+        "traits": [
+          {
+            "key": "integrity",
+            "label": "청렴",
+            "value": 0.9
+          },
+          {
+            "key": "anti_seo",
+            "label": "외척 견제",
+            "value": 0.8,
+            "target": "grp_seo"
+          },
+          {
+            "key": "caution",
+            "label": "신중함",
+            "value": 0.7
+          }
+        ],
+        "situation": {
+          "current": "청류파의 우두머리. 외척의 전횡을 막으려 하지만 수가 밀려 때를 기다리고 있다.",
+          "status": "활동중",
+          "history": []
+        },
+        "aliases": [
+          "좌상 대감"
+        ]
+      },
+      {
+        "id": "chr_heodam",
+        "name": "허담",
+        "memberships": [
+          {
+            "group": "grp_royal",
+            "role": "어의",
+            "bond": 0.4
+          }
+        ],
+        "traits": [
+          {
+            "key": "conscience",
+            "label": "의원의 양심",
+            "value": 0.85
+          },
+          {
+            "key": "timid",
+            "label": "소심함",
+            "value": 0.7
+          }
+        ],
+        "situation": {
+          "current": "왕의 병을 맡은 어의. 증세가 병보다 독에 가깝다고 의심하지만 입을 열지 못한다.",
+          "status": "활동중",
+          "history": []
+        },
+        "knowledge": [
+          {
+            "id": "fact_poison_sign",
+            "text": "왕의 증세는 병이 아니라 독일지도 모른다.",
+            "how": "추측",
+            "secret": true,
+            "since": "a0c1d00"
+          }
+        ]
+      },
+      {
+        "id": "chr_temur",
+        "name": "테무르 칸",
+        "memberships": [
+          {
+            "group": "grp_bukwon",
+            "role": "칸",
+            "bond": 1.0
+          }
+        ],
+        "traits": [
+          {
+            "key": "expansion",
+            "label": "정복욕",
+            "value": 0.85
+          },
+          {
+            "key": "honor",
+            "label": "기마족의 명예",
+            "value": 0.7
+          }
+        ],
+        "situation": {
+          "current": "북원의 젊은 칸. 청연국의 비단보다 땅을 원한다.",
+          "status": "활동중",
+          "history": []
+        },
+        "knowledge": [
+          {
+            "id": "fact_pact",
+            "text": "영의정 서무경은 북원과 몰래 국경 교역 밀약을 맺고 대가로 금을 받는다.",
+            "how": "당사자",
+            "secret": true,
+            "since": "a0c1d00"
+          }
+        ]
+      },
+      {
+        "id": "chr_arasha",
+        "name": "아라샤",
+        "memberships": [
+          {
+            "group": "grp_bukwon",
+            "role": "사신",
+            "bond": 0.8
+          }
+        ],
+        "traits": [
+          {
+            "key": "cunning",
+            "label": "책략",
+            "value": 0.85
+          },
+          {
+            "key": "curiosity",
+            "label": "호기심",
+            "value": 0.6
+          }
+        ],
+        "situation": {
+          "current": "칸의 누이이자 청연국에 머무는 북원 사신. 서무경과의 밀약을 직접 다룬다.",
+          "status": "체류중",
+          "history": []
+        },
+        "knowledge": [
+          {
+            "id": "fact_pact",
+            "text": "영의정 서무경은 북원과 몰래 국경 교역 밀약을 맺고 대가로 금을 받는다.",
+            "how": "당사자",
+            "secret": true,
+            "since": "a0c1d00"
+          }
+        ]
+      },
+      {
+        "id": "chr_prev_king",
+        "name": "선왕 이건",
+        "memberships": [
+          {
+            "group": "grp_royal",
+            "role": "선왕",
+            "bond": 1.0
+          }
+        ],
+        "traits": [
+          {
+            "key": "guilt",
+            "label": "폐세자에 대한 죄책감",
+            "value": 0.7,
+            "target": "chr_baekho"
+          }
+        ],
+        "situation": {
+          "current": "3년 전 승하했다. 말년에 폐세자 사건을 다시 조사하려 했다는 소문이 있다.",
+          "status": "사망",
+          "history": []
+        }
+      }
+    ],
+    "relations": [
+      {
+        "id": "rel_king_dowager",
+        "from": "chr_king",
+        "to": "chr_dowager",
+        "type": "family",
+        "intensity": 0.6,
+        "note": "모자. 왕은 수렴청정에 숨이 막힌다"
+      },
+      {
+        "id": "rel_king_yeon",
+        "from": "chr_king",
+        "to": "chr_yeon",
+        "type": "personal",
+        "intensity": 0.75,
+        "note": "왕의 총애"
+      },
+      {
+        "id": "rel_king_hwa",
+        "from": "chr_king",
+        "to": "chr_hwa",
+        "type": "family",
+        "intensity": 0.35,
+        "note": "가문이 정한 부부. 왕은 냉담하다"
+      },
+      {
+        "id": "rel_king_ryujin",
+        "from": "chr_king",
+        "to": "chr_ryujin",
+        "type": "personal",
+        "intensity": 0.9,
+        "note": "죽마고우"
+      },
+      {
+        "id": "rel_mugyeong_king",
+        "from": "chr_mugyeong",
+        "to": "chr_king",
+        "type": "dominate",
+        "intensity": 0.7,
+        "directed": true,
+        "note": "권신이 왕을 누른다"
+      },
+      {
+        "id": "rel_hwa_yeon",
+        "from": "chr_hwa",
+        "to": "chr_yeon",
+        "type": "rival",
+        "intensity": 0.8,
+        "note": "총애 다툼"
+      },
+      {
+        "id": "rel_mugyeong_hwa",
+        "from": "chr_mugyeong",
+        "to": "chr_hwa",
+        "type": "family",
+        "intensity": 0.6,
+        "note": "부녀"
+      },
+      {
+        "id": "rel_dowager_mugyeong",
+        "from": "chr_dowager",
+        "to": "chr_mugyeong",
+        "type": "family",
+        "intensity": 0.85,
+        "note": "남매"
+      },
+      {
+        "id": "rel_han_mugyeong",
+        "from": "chr_han",
+        "to": "chr_mugyeong",
+        "type": "rival",
+        "intensity": 0.85,
+        "note": "청류파와 외척파"
+      },
+      {
+        "id": "rel_won_mugyeong",
+        "from": "chr_won",
+        "to": "chr_mugyeong",
+        "type": "hostile",
+        "intensity": 0.6
+      },
+      {
+        "id": "rel_won_king",
+        "from": "chr_won",
+        "to": "chr_king",
+        "type": "rival",
+        "intensity": 0.5,
+        "note": "이복형제. 겉으로는 우애"
+      },
+      {
+        "id": "rel_baekho_yeon",
+        "from": "chr_baekho",
+        "to": "chr_yeon",
+        "type": "family",
+        "intensity": 0.95,
+        "note": "[비밀] 부녀"
+      },
+      {
+        "id": "rel_yeon_sowol",
+        "from": "chr_yeon",
+        "to": "chr_sowol",
+        "type": "personal",
+        "intensity": 0.85,
+        "note": "주인과 몸종, 실은 동지"
+      },
+      {
+        "id": "rel_mugyeong_kim",
+        "from": "chr_mugyeong",
+        "to": "chr_kim",
+        "type": "dominate",
+        "intensity": 0.8,
+        "directed": true,
+        "note": "[비밀] 끄나풀"
+      },
+      {
+        "id": "rel_ryujin_mugyeong",
+        "from": "chr_ryujin",
+        "to": "chr_mugyeong",
+        "type": "hostile",
+        "intensity": 0.5
+      },
+      {
+        "id": "rel_ryujin_yeon",
+        "from": "chr_ryujin",
+        "to": "chr_yeon",
+        "type": "rival",
+        "intensity": 0.3,
+        "note": "연비를 경계한다"
+      },
+      {
+        "id": "rel_haseol_king",
+        "from": "chr_haseol",
+        "to": "chr_king",
+        "type": "personal",
+        "intensity": 0.5,
+        "note": "계시를 올리는 사이"
+      },
+      {
+        "id": "rel_heodam_king",
+        "from": "chr_heodam",
+        "to": "chr_king",
+        "type": "personal",
+        "intensity": 0.6,
+        "note": "어의와 환자"
+      },
+      {
+        "id": "rel_mugyeong_arasha",
+        "from": "chr_mugyeong",
+        "to": "chr_arasha",
+        "type": "alliance",
+        "intensity": 0.6,
+        "note": "[비밀] 국경 교역 밀약"
+      },
+      {
+        "id": "rel_temur_arasha",
+        "from": "chr_temur",
+        "to": "chr_arasha",
+        "type": "family",
+        "intensity": 0.9,
+        "note": "남매"
+      },
+      {
+        "id": "rel_prev_baekho",
+        "from": "chr_prev_king",
+        "to": "chr_baekho",
+        "type": "family",
+        "intensity": 0.7,
+        "note": "부자. 선왕이 폐위시켰다"
+      },
+      {
+        "id": "rel_seo_heuk",
+        "from": "grp_seo",
+        "to": "grp_heukryeon",
+        "type": "hostile",
+        "intensity": 0.9,
+        "note": "20년 묵은 원한"
+      },
+      {
+        "id": "rel_bukwon_court",
+        "from": "grp_bukwon",
+        "to": "grp_court",
+        "type": "coexist",
+        "intensity": 0.4,
+        "note": "조공 관계"
+      },
+      {
+        "id": "rel_guard_seo",
+        "from": "grp_guard",
+        "to": "grp_seo",
+        "type": "rival",
+        "intensity": 0.5,
+        "note": "궁궐 무력을 두고 신경전"
+      },
+      {
+        "id": "rel_seo_cheonmun",
+        "from": "grp_seo",
+        "to": "grp_cheonmun",
+        "type": "dominate",
+        "intensity": 0.6,
+        "directed": true,
+        "note": "천문원 인사를 쥐고 있다"
+      }
+    ]
+  },
+  "commits": [
+    {
+      "id": "a0c1d00",
+      "parent": null,
+      "kind": "init",
+      "message": "세계관 초기 설정 (1부 시작 시점)",
+      "created_at": "2026-12-12T12:00:00Z",
+      "patches": []
+    }
+  ]
+}
