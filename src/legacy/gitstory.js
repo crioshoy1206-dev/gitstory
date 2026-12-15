@@ -3,6 +3,7 @@
 import DATA_ARCANE from "@/data/arcane.json";
 import DATA_HP from "@/data/harry-potter.json";
 import DATA_JG from "@/data/janggu.json";
+import DATA_WH from "@/data/wolha.json";
 import { loadCloud, saveCloud, signOutUser, fetchUsage, analyzeEvent, extractManuscript, listProjects, askWorld, getAiModel, setAiModel, fetchAiRuns, changePlan, createShare, listShares, deleteShare } from "@/legacy/cloud";
 
 let started = false;
@@ -2915,13 +2916,50 @@ function mergeProjects(){
   let other=[]; try{ other=JSON.parse(localStorage.getItem(projKey()))||[]; }catch(e){}
   other.forEach(o=>{ const mine=PROJECTS.find(p=>p.key===o.key); if(!mine){ PROJECTS.push(o); WORLDS[o.key]=customWorld(o); } else Object.assign(mine.meta, o.meta); });
 }
+WORLDS.wh = {
+  slug:'wolha', data:DATA_WH, sel:'chr_king',
+  zones:[
+    {id:'grp_royal', x:0, w:420, label:'왕실', c:'--attention', fill:'--piltover'},
+    {id:'grp_court', x:420, w:280, label:'조정', c:'--z4', fill:'--z4-zone'},
+    {id:'grp_heukryeon', x:700, w:230, label:'흑련회', c:'--success', fill:'--zaun'},
+    {id:'grp_bukwon', x:930, w:170, label:'북원', c:'--noxus', fill:'--noxus-zone'}
+  ],
+  pos:{
+    grp_royal:[210,58], chr_dowager:[90,165], chr_king:[210,175], chr_won:[330,165],
+    chr_prev_king:[45,295], chr_heodam:[150,300], chr_kim:[270,300],
+    grp_guard:[90,400], chr_ryujin:[95,475], grp_inner:[300,400], chr_hwa:[250,475],
+    grp_court:[560,58], chr_han:[480,175], chr_mugyeong:[625,175], grp_cheonmun:[485,300], grp_seo:[625,300], chr_haseol:[485,430],
+    grp_heukryeon:[815,58], chr_baekho:[815,175], grp_heuk_cell:[815,300], chr_yeon:[745,430], chr_sowol:[880,430],
+    grp_bukwon:[1015,58], chr_temur:[1015,190], chr_arasha:[1015,330]
+  },
+  sample:{
+    title:'중전의 회임', story_time:'1부 초반',
+    description:'중전 서화가 회임했다고 내명부에 알린다. 대비는 크게 기뻐하며 서씨 가문의 경사라고 잔치를 연다.',
+    direct:[
+      {target:'grp_seo', M:0.7, tags:['기회','이익'], summary:'왕실 후계를 가문의 핏줄로 이을 길이 열림'},
+      {target:'chr_hwa', M:0.6, tags:['기회'], summary:'회임으로 내명부에서 자리가 굳어짐'},
+      {target:'chr_yeon', M:-0.6, tags:['위협'], summary:'총애만으로는 맞설 수 없게 됨'},
+      {target:'chr_won', M:-0.5, tags:['위협'], summary:'왕위 계승 순위에서 밀려날 처지'}
+    ],
+    rewrite:{
+      grp_seo:['권세 절정','중전의 회임으로 외척의 앞날이 더 단단해졌다며 잔치를 연다.'],
+      chr_hwa:['회임','아이를 품고 처음으로 왕의 관심을 받지만, 가문의 기쁨이 부담스럽다.'],
+      chr_yeon:['긴장','서씨 핏줄의 원자가 태어나기 전에 움직여야 한다는 압박을 받는다.'],
+      chr_won:['불안','후계에서 밀릴까 조정의 젊은 관리들과 더 자주 만난다.']
+    },
+    relations:[
+      {on:true, op:'replace', path:'/relations/rel_hwa_yeon/intensity', after:0.9, why:'후계를 두고 다툼이 날카로워짐'},
+      {on:true, op:'replace', path:'/relations/rel_won_mugyeong/intensity', after:0.75, why:'서씨 핏줄의 후계가 원대군을 위협'}
+    ]
+  }
+};
 function customWorld(p){
   return {slug:p.key, pos:{}, sample:null, sel:null, zones:[], data:{meta:p.meta, state:{background:[], groups:[], characters:[], relations:[]},
     commits:[{id:p.key.slice(2,9).padEnd(7,'0'), parent:null, kind:'init', message:'프로젝트 시작', created_at:p.meta.created_at, patches:[]}]}};
 }
 function fillPicker(){
   const sel=$('#world-pick'), v=worldKey||sel.value;
-  sel.innerHTML=`<optgroup label="예시 세계관"><option value="arcane">아케인</option><option value="hp">해리 포터</option><option value="jg">짱구는 못말려</option></optgroup>`
+  sel.innerHTML=`<optgroup label="예시 세계관"><option value="arcane">아케인</option><option value="hp">해리 포터</option><option value="jg">짱구는 못말려</option><option value="wh">월하궁 (오리지널)</option></optgroup>`
     + (PROJECTS.length?`<optgroup label="내 프로젝트">${PROJECTS.map(p=>`<option value="${p.key}">${esc(p.meta.title)}</option>`).join('')}</optgroup>`:'');
   sel.value=v; sel.setAttribute('aria-label','세계관 선택');
 }
