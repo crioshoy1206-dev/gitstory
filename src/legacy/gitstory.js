@@ -2909,8 +2909,11 @@ function saveHealth(){
   if(!bad && el) el.remove();
   if(!SAVE.local && SAVE.cloud && !SAVE.warned){ SAVE.warned=true; toast('브라우저 저장 공간이 꽉 차서 클라우드에만 저장하고 있어요'); }
 }
+/* 브라우저 저장이 실패했고 클라우드에도 아직 안 올라갔으면, 창을 닫거나 새로고침할 때 브라우저가 묻는다 */
+window.addEventListener('beforeunload', ev=>{ if(!SAVE.local && SAVE.state!=='synced'){ ev.preventDefault(); ev.returnValue=''; } });
 function localSet(k, v){ try{ localStorage.setItem(k, v); SAVE.local=true; saveHealth(); return true; }catch(e){ console.warn('브라우저 저장 실패', e); SAVE.local=false; saveHealth(); return false; } }
 function setCloud(st){
+  SAVE.state=st;
   const el=$('#cloud-status'); if(!el) return;
   const m={connecting:['클라우드 연결 중','Label--attention'], synced:['클라우드에 저장됨','Label--success'], saving:['저장 중','Label--attention'], offline:['브라우저에만 저장','Label--danger']}[st];
   el.textContent=m[0]; el.className='Label '+m[1];
